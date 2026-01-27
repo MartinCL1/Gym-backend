@@ -1,10 +1,13 @@
+require('dotenv/config')
 const express = require("express")
 const server = express()
 const PORT = process.env.PORT || 3500
 const loginRoute = require('./Routes/auth/login.js')
 const cookieParser = require('cookie-parser')
+const cors = require('cors')
 
 server.use(express.json())
+server.use(cors({credentials: true, origin: "http://localhost:5173"}))
 server.use(cookieParser())
 
 // Definicion de rutas...

@@ -2,8 +2,6 @@ const bcrypt = require('bcrypt');
 const { crearTokens } = require('./tokens.js');
 
 const crearSesion = async (usuario, usuarioIngresado, request, response) => {
-    console.log("guardado", usuario)
-    console.log("ingresado",usuarioIngresado)
     const contrasenaValida = await validarContrasena(usuarioIngresado.contrasena, usuario.contrasena);
     if(!contrasenaValida) return false;
     const validacion = await crearTokens(usuario, request, response);

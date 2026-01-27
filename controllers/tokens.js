@@ -2,6 +2,7 @@ const jwt = require('jsonwebtoken')
 
 const crearAccessToken = (usuario, request, response) => {
   const { id, nombre, nombre_usuario } = usuario;
+
   const payload = {
     id,
     nombre,
@@ -16,10 +17,11 @@ const crearAccessToken = (usuario, request, response) => {
     response.cookie("accessToken", accessToken, {
       httpOnly: true,
       secure: false,
+      sameSite: "lax",
       maxAge: 5 * 60 * 60 * 1000,
-    });
+    }).send()
 
-    return true;
+    return response.json({data: true})
   } catch (error) {
     console.log("Error al crear el access token.", error.message);
     return false;
@@ -43,7 +45,7 @@ const crearRefreshToken = (usuario, request, response) => {
       httpOnly: true,
       secure: false,
       maxAge: 7 * 24 * 60 * 60 * 1000,
-    });
+    }).send();
 
     return true;
   } catch (error) {
@@ -57,12 +59,12 @@ const verificarToken = (token) => {
     const tokenValido = jwt.verify(token, process.env.JWT_SECRET_KEY);
     return tokenValido
   }catch (error) {
-    console.log('Ocurrio un error en verificar el token')
+    console.log('Ocurrio un error en verificar el token', error.message)
     return false
   }
 }
 
-const crearTokens = (usuario, request, response) => {
+const crearTokens = (usuario, request, response ) => {
     const accessTokenCreado = crearAccessToken(usuario, request, response);
     const refreshTokenCreado = crearRefreshToken(usuario, request, response);
 
