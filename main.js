@@ -3,6 +3,7 @@ const express = require("express")
 const server = express()
 const PORT = process.env.PORT || 3500
 const loginRoute = require('./Routes/auth/login.js')
+const publicacionesRoute = require('./Routes/publicaciones/publicaciones.js')
 const cookieParser = require('cookie-parser')
 const cors = require('cors')
 
@@ -12,6 +13,7 @@ server.use(cookieParser())
 
 // Definicion de rutas...
 server.use('/login', loginRoute)
+server.use('/publicaciones', publicacionesRoute)
 
 server.listen(PORT, () => {
     console.log(`Servidor escuchando en el puerto ${PORT}`)
