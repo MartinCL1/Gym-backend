@@ -9,7 +9,7 @@ login.get('/', verificarSesion, async (request, response) => {
     console.log(usuarioGuardado)
     if(!usuarioGuardado) return response.status(403).json({respuesta: false, informacion: usuarioGuardado});
     // la sesion puede estar creada pero que pasa si el usuario fue eliminado?
-    // se busca en la base de datos la informacion para evitar accesos no deseados.
+    // se busca en la base de datos la informacion para evitar accesos no deseados.|||
     const usuarioEncontrado = await obtenerUsuarioPorNombre(usuarioGuardado.nombre)
     const {contrasena, ...usuario} = usuarioEncontrado
 
