@@ -1,5 +1,4 @@
 const { verificarToken, crearTokens } = require("./tokens");
-require('dotenv/config')
 
 const verificarSesion = (request, response, next) => {
     const accessToken = request.cookies.accessToken;

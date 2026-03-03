@@ -23,7 +23,9 @@ login.post('/', async (request, response) => {  // Creamos y guardamos la sesion
     const usuario = await obtenerUsuarioPorNombre(usuarioIngresado.nombre_usuario)
     if(!usuario) return response.status(404).json({ respuesta: false });
     const sesion = await crearSesion(usuario, usuarioIngresado, request, response)
+    console.log("respuesta sesion: ", sesion)
     if(sesion) return response.status(200).json({ respuesta: true });
+
     return response.status(500).json({ respuesta: false });
 })
 

@@ -13,7 +13,7 @@ const verificarToken = (token) => {
 const crearTokens = (usuario, request, response) => {
   const { id, nombre, nombre_usuario } = usuario;
 
-  const payload = {
+  const payload = { 
     id,
     nombre,
     nombre_usuario,

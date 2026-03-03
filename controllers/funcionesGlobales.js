@@ -9,7 +9,7 @@ const crearSesion = async (usuario, usuarioIngresado, request, response) => {
     return true;
 }
 
-const validarContrasena = async (contrasenaIngresada, contrasenaGuardada) => {
+const validarContrasena = async (contrasenaIngresada, contrasenaGuardada) => {  
     try {
         const contrasenaValida = await bcrypt.compare(contrasenaIngresada, contrasenaGuardada)
         return contrasenaValida;
