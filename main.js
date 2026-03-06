@@ -16,7 +16,7 @@ server.use(cookieParser())
 // Definicion de rutas...
 server.use('/login', loginRoute)
 server.use('/publicaciones', publicacionesRoute)
-server.use('/imagenes   ', imageRoute)
+server.use('/imagenes', imageRoute)
 
 server.listen(PORT, () => {
     console.log(`Servidor escuchando en el puerto ${PORT}`)
