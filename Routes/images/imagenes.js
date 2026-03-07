@@ -4,11 +4,10 @@ const { imageKit } = require('../../services/imagekit')
 const { verificarSesion }  = require('../../controllers/middlewares')
 
 const rutaImagen = express.Router()
-rutaImagen.use(verificarSesion)
+rutaImagen.use(verificarSesion) 
 
 rutaImagen.get("/auth", (req, res) => {
-  const authParams = imageKit.getAuthenticationParameters();
-  console.log(authParams)
+  const authParams = imageKit.helper.getAuthenticationParameters()
   res.json(authParams);
 });
 
