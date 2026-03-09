@@ -15,7 +15,6 @@ const obtenerUsuarioPorNombre = async (nombre) => {
     }
 }
 
-// Todo Acciones con la tabla de publicaciones
 const obtenerPublicaciones = async() => {
     try {
         const {data, error} = await conexion
@@ -28,11 +27,9 @@ const obtenerPublicaciones = async() => {
     }
 }
 
-//! Generar un id automaticamente para que pueda identificarlo en la base de datos.
-// Recordad siempre hacer una sanitizacion de la publicacion.
 const agregarPublicacion = async (id, publicacion) => {
     const publicacionCompleta = {...publicacion, id_usuario: id}
-    delete publicacionCompleta.key
+    
     try {
         const { data } = await conexion
         .from('Publicaciones')

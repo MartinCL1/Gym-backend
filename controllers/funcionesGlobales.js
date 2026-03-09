@@ -1,5 +1,6 @@
 const bcrypt = require('bcrypt');
 const { crearTokens } = require('./tokens.js');
+const { imageKit } = require('../services/imagekit.js')
 
 const crearSesion = async (usuario, usuarioIngresado, request, response) => {
     const contrasenaValida = await validarContrasena(usuarioIngresado.contrasena, usuario.contrasena);
@@ -19,5 +20,9 @@ const validarContrasena = async (contrasenaIngresada, contrasenaGuardada) => {
     }
 }
 
+const subirImagen = () => { 
+  const authParams = imageKit.helper.getAuthenticationParameters()
+  return authParams
+}
 
-module.exports = { crearSesion };
+module.exports = { crearSesion, subirImagen };
