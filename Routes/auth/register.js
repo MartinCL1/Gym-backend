@@ -10,39 +10,7 @@ let oneTimePin = null
 
 const regexContrasena = /^(?=.{8,}$)(?!.*[,])(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d!@#$%^&*()_+\-=[\]{};:'"\\|.<>\/\?~]+$/
 const regexCorreo = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/ // regex mas estricto
-
-
-// Mas usado para 2FA
-// registerRoute.post('/', async (request, response) => {
-//     const { correo } = request.body;
-//     // // Simular OTVC
-
-//     // Crear un otp desde la libreria OTPLIB
-//     const regexCorreo = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
-//     const correoValido = comprobarTexto(correo, regexCorreo)
-//     if(!correoValido) return response.status(400).json({respuesta: false, informacion: "Correo invalido"});
-
-//     // se genera el secreto (token)
-//     const secret = generateSecret(); // token
-
-//     // generar codigo otp
-//     const token =  await generate({secret})
     
-    
-//     const infoEmail = {
-//         enviarA: correo
-//     }
-
-//     //verificar codigo
-//     const result = await verify({secret, token})
-//     oneTimePin = token // security code.
-//     // ya que el codigo esta creado, se envia medio correo electronico.
-
-//     if(!result.valid) return;
-//     const respCorreo = await enviarCodigoVerificacion(transporter, token, infoEmail)
-
-//     response.status(200).json({ respAccion: respCorreo})
-// })
 
 registerRoute.post('/', async (request, response) => {
     const { correo, contrasena, confirmacionContrasena } = request.body;
